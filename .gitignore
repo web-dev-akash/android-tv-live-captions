@@ -1,0 +1,29 @@
+# Secrets & local config
+local.properties
+
+# Gradle / build output
+.gradle/
+build/
+**/build/
+captures/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.kotlin/
+
+# OS
+.DS_Store
+
+# Claude
+.claude/
+
+# Python (server/)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Stray artifacts
+chunk_1.wav
+{app/

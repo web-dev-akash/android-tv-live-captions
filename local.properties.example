@@ -1,0 +1,10 @@
+# Copy this file to `local.properties` and fill in real values.
+# `local.properties` is gitignored and must never be committed.
+
+# Android SDK location (set automatically by Android Studio on first sync)
+sdk.dir=/path/to/your/Android/sdk
+
+# Bhashini / NVIDIA NVCF streaming ASR credentials
+# Get these from the Bhashini NVCF endpoint you were provisioned.
+NVCF_API_KEY=nvapi-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+NVCF_FUNCTION_ID=00000000-0000-0000-0000-000000000000
