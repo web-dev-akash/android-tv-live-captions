@@ -17,6 +17,7 @@ captures/
 
 # Claude
 .claude/
+docs/superpowers/
 
 # Python (server/)
 __pycache__/

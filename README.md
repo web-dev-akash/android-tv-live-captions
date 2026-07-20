@@ -1,6 +1,6 @@
 # 📺 Android TV Live Captions
 
-Real-time on-screen speech-to-text captions for **Android TV / Google TV**. The app listens to audio, detects when someone is actually speaking (on-device VAD), streams that speech to a cloud ASR backend over gRPC, and paints live captions on the TV — with sub-second latency. Supports **English + 12 Indian languages** via the **Bhashini** streaming ASR service.
+Real-time on-screen speech-to-text captions for **Android TV / Google TV**. The app listens to audio, detects when someone is actually speaking (on-device VAD), streams that speech to a cloud ASR backend over gRPC, and paints live captions on the TV — with sub-second latency. Supports **English + 12 Indian languages** via a streaming ASR backend.
 
 > Works on any Android TV / Google TV device (2017+). Not tied to a specific brand.
 
@@ -30,7 +30,6 @@ This is a multi-module project:
 | **`app/`** | The Android TV app — audio capture, VAD, gRPC streaming, Compose-for-TV UI. |
 | **`mic-companion/`** | Android **phone** app (`com.sonytv.captions.mic`) that streams your phone's mic to the TV over TCP. Useful because many TVs have unreliable built-in/Bluetooth mics. |
 | **`server/`** | Optional local **FastAPI + faster-whisper** server for offline testing without the cloud backend. |
-| **`docs/`** | Design specs and implementation plans tracking the project's evolution. |
 
 ---
 
@@ -49,7 +48,7 @@ AudioStreamProcessor
    • emits SpeechChunk (during speech) / UtteranceEnd (on pause)
      ▼
 TritonGrpcClient
-   • bidirectional gRPC stream → NVIDIA Triton (Bhashini NVCF), TLS
+   • bidirectional gRPC stream → NVIDIA Triton (NVCF), TLS
    • sends audio + session/lang/is-final tensors per chunk
    • receives partial + final transcripts
      ▼
@@ -86,7 +85,7 @@ The phone app (`mic-companion`) records PCM and streams raw bytes over **TCP por
 
 ## 🛠️ Tech stack
 
-Kotlin 2.0 · JDK 17 · Jetpack Compose for TV · Android `AudioRecord` · Silero VAD via ONNX Runtime · gRPC (grpc-okhttp, protobuf-lite) · NVIDIA Triton / Bhashini streaming ASR · Gradle (Kotlin DSL). Local test server: Python · FastAPI · faster-whisper. **Min SDK 26 · Target SDK 35.**
+Kotlin 2.0 · JDK 17 · Jetpack Compose for TV · Android `AudioRecord` · Silero VAD via ONNX Runtime · gRPC (grpc-okhttp, protobuf-lite) · NVIDIA Triton streaming ASR · Gradle (Kotlin DSL). Local test server: Python · FastAPI · faster-whisper. **Min SDK 26 · Target SDK 35.**
 
 ---
 
@@ -104,7 +103,7 @@ Then set:
 
 ```properties
 sdk.dir=/path/to/your/Android/sdk
-NVCF_API_KEY=nvapi-...              # Bhashini / NVIDIA NVCF key
+NVCF_API_KEY=nvapi-...              # NVIDIA NVCF key
 NVCF_FUNCTION_ID=xxxxxxxx-xxxx-...  # NVCF function id
 ```
 
@@ -166,6 +165,5 @@ adb logcat -s CaptionsViewModel TritonGrpcClient AudioStreamProcessor SileroVadD
 
 ## 🙏 Credits
 
-- [Bhashini / ULCA](https://bhashini.gov.in/) — streaming ASR
 - [Silero VAD](https://github.com/snakers4/silero-vad) — voice activity detection
 - [Jetpack Compose for TV](https://developer.android.com/jetpack/compose/tv) — UI toolkit
